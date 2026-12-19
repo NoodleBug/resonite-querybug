@@ -14,7 +14,7 @@ app.use((err, req, res, next) => {
 		console.error(err.stack);
         return res.send("Error parsing JSON. Make sure you are sending valid JSON");
     }
-    next();
+    next(err);
 });
 
 app.post('/', async (req, res) => {
